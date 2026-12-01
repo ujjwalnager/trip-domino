@@ -38,7 +38,7 @@ import {
   LocateFixed,
 } from "lucide-react";
 
-const STORAGE_KEY = "trip_domino_pro_v4";
+const STORAGE_KEY = "trip_domino_pro_v5";
 
 const PRESET_DESTINATIONS = {
   Manali: {
@@ -131,7 +131,6 @@ const fromMinutes = (mins) => {
   return `${h}:${m}`;
 };
 
-// Haversine formula to compute real distance in km
 const calcHaversineKm = (lat1, lon1, lat2, lon2) => {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -142,7 +141,6 @@ const calcHaversineKm = (lat1, lon1, lat2, lon2) => {
       Math.cos((lat2 * Math.PI) / 180) *
       Math.sin(dLon / 2) *
       Math.sin(dLon / 2);
-  // Multiply by 1.22 for road curvature factor
   return Math.max(50, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.22));
 };
 
@@ -201,7 +199,7 @@ const createTripObject = (
   fromCity = "Delhi",
   days = 3,
   distanceKm = null,
-  travelers = ["You", "Friend 1", "Friend 2", "friend 3"]
+  travelers = ["You", "Friend 1", "Friend 2", "Friend 3"]
 ) => {
   const preset = PRESET_DESTINATIONS[destination];
   const finalKm = distanceKm || preset?.defaultKm || 480;
@@ -238,8 +236,8 @@ const createTripObject = (
     rainAlert: false,
     packing: cityData.packing.map((item, idx) => ({ id: `pk-${idx}`, text: item, checked: false })),
     expenses: [
-      { id: "e1", title: "Snacks & Local Transit", category: "Cab", amount: 1200, paidBy: travelers[0] || "Ujjwal" },
-      { id: "e2", title: "Welcome Cafe Lunch", category: "Food", amount: 1600, paidBy: travelers[1] || travelers[0] || "Ishika" },
+      { id: "e1", title: "Snacks & Local Transit", category: "Cab", amount: 1200, paidBy: travelers[0] || "You" },
+      { id: "e2", title: "Welcome Cafe Lunch", category: "Food", amount: 1600, paidBy: travelers[1] || travelers[0] || "Friend 1" },
     ],
     settledKeys: [],
   };
@@ -269,7 +267,6 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  // Modals
   const [showActivityModal, setShowActivityModal] = useState(false);
   const [editingActivity, setEditingActivity] = useState(null);
   const [actForm, setActForm] = useState({ title: "", start: "10:00", end: "11:30", category: "Sightseeing", cost: 200, outdoor: true, indoorAlt: "" });
@@ -317,7 +314,6 @@ export default function App() {
   const isOverBudget = grandTotal > activeTrip.budget;
   const budgetPct = Math.min(100, Math.round((grandTotal / Math.max(1, activeTrip.budget)) * 100));
 
-  // GPS Auto-Detect Current City
   const handleDetectLocation = () => {
     if (!navigator.geolocation) {
       showToast("GPS not supported in this browser.", "warning");
@@ -343,7 +339,6 @@ export default function App() {
     );
   };
 
-  // Live Route Fetch + Auto Budget Generation
   const handleSearchDestination = async (cityInput) => {
     const cleanCity = (cityInput || searchTo || activeTrip.destination).trim();
     const originCity = (searchFrom || activeTrip.fromCity || "Delhi").trim();
@@ -530,7 +525,7 @@ export default function App() {
   const addExpense = (e) => {
     e.preventDefault();
     if (!expenseForm.title.trim() || !expenseForm.amount) return;
-    const paidBy = expenseForm.paidBy || activeTrip.travelers[0] || "Ujjwal";
+    const paidBy = expenseForm.paidBy || activeTrip.travelers[0] || "You";
     updateActiveTrip({
       expenses: [
         ...activeTrip.expenses,
@@ -845,7 +840,6 @@ export default function App() {
         {/* TAB 1: LIVE GOOGLE MAPS ROUTE + PACKAGES */}
         {activeTab === "packages" && (
           <div className="space-y-6">
-            {/* Live Google Maps Route & Auto-Budget Card */}
             <div className="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-5 p-5 flex flex-col justify-between bg-gradient-to-br from-slate-900 to-[#0e2a4d] text-white">
                 <div>
@@ -892,7 +886,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Package Tiers (Student Favorite / Budget Saver Prominent) */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
