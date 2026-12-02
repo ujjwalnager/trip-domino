@@ -697,20 +697,38 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="md:col-span-2">
+     <div className="md:col-span-2">
   <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-wider">Days</label>
-  <div className="mt-1 flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5">
+  <div className="mt-1 flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-1.5">
     <button
       type="button"
-      onClick={() => updateActiveTrip({ days: Math.max(1, activeTrip.days - 1) })}
+      onClick={() => updateActiveTrip({ days: Math.max(1, (Number(activeTrip.days) || 1) - 1) })}
       className="w-8 h-8 rounded-lg bg-white border border-slate-200 font-black text-slate-700 hover:bg-slate-100"
     >
       -
     </button>
-    <span className="font-black text-slate-800 text-sm">{activeTrip.days}D</span>
+    <input
+      type="text"
+      inputMode="numeric"
+      value={activeTrip.days}
+      onChange={(e) => {
+        const val = e.target.value.replace(/\D/g, "");
+        if (val === "") {
+          updateActiveTrip({ days: "" });
+        } else {
+          updateActiveTrip({ days: Math.min(10, Number(val)) });
+        }
+      }}
+      onBlur={() => {
+        if (!activeTrip.days || Number(activeTrip.days) < 1) {
+          updateActiveTrip({ days: 1 });
+        }
+      }}
+      className="w-12 text-center bg-transparent font-black text-slate-800 text-sm focus:outline-none"
+    />
     <button
       type="button"
-      onClick={() => updateActiveTrip({ days: Math.min(10, activeTrip.days + 1) })}
+      onClick={() => updateActiveTrip({ days: Math.min(10, (Number(activeTrip.days) || 1) + 1) })}
       className="w-8 h-8 rounded-lg bg-white border border-slate-200 font-black text-slate-700 hover:bg-slate-100"
     >
       +
