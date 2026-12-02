@@ -722,26 +722,19 @@ export default function App() {
 </div>
 
               <div className="md:col-span-2">
-                <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-wider">Auto Budget (₹)</label>
-                <input
-                  type="number"
-                  step={1000}
-                  value={activeTrip.budget}
-                  onChange={(e) => updateActiveTrip({ budget: Number(e.target.value) || 0 })}
-                  className="w-full mt-1 px-3.5 py-2.5 bg-emerald-50/70 border border-emerald-200 rounded-xl font-black text-emerald-900"
-                />
-              </div>
-
-              <div className="md:col-span-1">
-                <button
-                  onClick={() => handleSearchDestination(searchTo || activeTrip.destination)}
-                  disabled={isFetchingRoute}
-                  className="w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black rounded-xl shadow-lg transition disabled:opacity-60"
-                >
-                  {isFetchingRoute ? "..." : "GO"}
-                </button>
-              </div>
-            </div>
+  <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-wider">Days</label>
+  <input
+    type="text"
+    inputMode="numeric"
+    value={activeTrip.days ?? ""}
+    onChange={(e) => {
+      const val = e.target.value.replace(/\D/g, "");
+      updateActiveTrip({ days: val === "" ? null : Number(val) });
+    }}
+    placeholder="Enter days"
+    className="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:border-blue-500"
+  />
+</div>
 
             <div className="flex flex-wrap items-center gap-2 mt-3.5 pt-3 border-t border-slate-100">
               <span className="text-xs font-bold text-slate-500 flex items-center gap-1">
