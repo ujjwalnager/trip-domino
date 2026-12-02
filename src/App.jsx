@@ -698,16 +698,25 @@ export default function App() {
               </div>
 
               <div className="md:col-span-2">
-                <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-wider">Days</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={10}
-                  value={activeTrip.days}
-                  onChange={(e) => updateActiveTrip({ days: Math.max(1, Math.min(10, Number(e.target.value) || 1)) })}
-                  className="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800"
-                />
-              </div>
+  <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-wider">Days</label>
+  <div className="mt-1 flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5">
+    <button
+      type="button"
+      onClick={() => updateActiveTrip({ days: Math.max(1, activeTrip.days - 1) })}
+      className="w-8 h-8 rounded-lg bg-white border border-slate-200 font-black text-slate-700 hover:bg-slate-100"
+    >
+      -
+    </button>
+    <span className="font-black text-slate-800 text-sm">{activeTrip.days}D</span>
+    <button
+      type="button"
+      onClick={() => updateActiveTrip({ days: Math.min(10, activeTrip.days + 1) })}
+      className="w-8 h-8 rounded-lg bg-white border border-slate-200 font-black text-slate-700 hover:bg-slate-100"
+    >
+      +
+    </button>
+  </div>
+</div>
 
               <div className="md:col-span-2">
                 <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-wider">Auto Budget (₹)</label>
